@@ -1,4 +1,14 @@
-/*
-  Переменные для вашего проекта
-  и их переопределение под различные устройства
-*/
+:root {
+  color-scheme: light;
+  --font: "IBM Plex Mono", "Courier New", monospace;
+  --page-bg: #fff1f7;
+  --text-color: #353430;
+  --accent-color: #ff8dcb;
+  --accent-text: #353430;
+  --title-color: #ffc2e6;
+  --title-shadow: #ff8dcb;
+  --border-color: #353430;
+  --section-gap: 50px;
+  --content-padding: 20px;
+  --header-height: 668px;
+}
