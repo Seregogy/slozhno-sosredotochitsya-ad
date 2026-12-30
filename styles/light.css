@@ -8,6 +8,6 @@
   --title-color: #ffc2e6;
   --title-shadow: #ff8dcb;
   --border-color: #353430;
-  --header-image: linear-gradient(135deg, #fff1f7 0%, #ffe7f3 52%, #fff1f7 100%);
+  --header-image: url("../images/cover-image-light.png");
 }
 .theme-light .header__rec { display: none; }

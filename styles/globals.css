@@ -2,9 +2,9 @@
 *::before,
 *::after { box-sizing: border-box; }
 
-html { min-width: 375px; }
+html { min-width: 320px; }
 body {
-  min-width: 375px;
+  min-width: 320px;
   max-width: 1440px;
   margin: 0 auto;
 }

@@ -25,7 +25,7 @@
   background-image: var(--header-image, linear-gradient(135deg, #fff1f7, #ffe7f3));
   background-position: center top;
   background-repeat: no-repeat;
-  background-size: 160% 100%;
+  background-size: 120% 100%;
 }
 
 .decorated-zone::before,
@@ -93,7 +93,7 @@
   grid-row: 2;
   margin-left: -7px;
   color: var(--title-color);
-  font-size: clamp(7.25rem, 7.0115rem + 1.0178vw, 7.5rem);
+  font-size: clamp(5rem, 31vw, 7.25rem);
   font-weight: 700;
   line-height: .83;
   letter-spacing: -.07em;
@@ -108,6 +108,7 @@
   font-size: 14px;
   font-weight: 700;
 }
+.desktop-break { display: none; }
 .title-decor { color: var(--accent-text); background: var(--accent-color); }
 
 .content { padding: 0 var(--content-padding); }
@@ -132,7 +133,7 @@
 .footer { display: grid; grid-template-rows: 1fr; place-items: center; background: var(--page-bg); }
 .footer__title {
   color: var(--title-color);
-  font-size: clamp(7.25rem, 7.0115rem + 1.0178vw, 7.5rem);
+  font-size: clamp(5rem, 31vw, 7.25rem);
   line-height: .83;
   letter-spacing: -.07em;
   text-shadow: 2px 2px 0 var(--title-shadow);
@@ -140,7 +141,7 @@
 
 /* Планшет: шапка занимает высоту экрана; основной контент — две колонки. */
 @media (min-width: 768px) {
-  :root { --header-height: 1024px; --section-gap: 80px; }
+  :root { --header-height: 1024px; --section-gap: 80px; --content-padding: 20px; }
   .header { padding: 20px; }
   .header__theme-menu { margin-top: 0; }
   .header__title { margin-left: -7px; font-size: clamp(7.5rem, .5625rem + 14.4531vw, 9.8125rem); }
@@ -167,12 +168,8 @@
   :root { --header-height: 768px; --content-padding: 20px; }
   .header__theme-menu { justify-self: center; align-self: start; margin-top: 0; }
   .header__theme-menu-list { flex-direction: row; gap: 10px; }
+  .desktop-break { display: initial; }
   .header__title { margin-left: -7px; }
   .section__factors .cards { grid-column: 2; grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 
-@media (max-width: 767px) {
-  .header__title { margin-left: -7px; }
-  .header__description { max-width: 100%; }
-  .section__why { margin-top: 0; }
-}
