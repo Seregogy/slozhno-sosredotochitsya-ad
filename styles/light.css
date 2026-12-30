@@ -1,4 +1,4 @@
-/* Светлая тема. */
+/* Light theme */
 :root.theme-light {
   color-scheme: light;
   --page-bg: #fff1f7;
@@ -10,4 +10,7 @@
   --border-color: #353430;
   --header-image: url("../images/cover-image-light.png");
 }
-.theme-light .header__rec { display: none; }
+
+.theme-light .header__rec {
+  display: none;
+}

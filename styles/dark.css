@@ -1,4 +1,4 @@
-/* Неоновая тема: используется автоматически при системной тёмной теме. */
+/* Neon theme: follows the system preference unless light is explicitly selected. */
 @media (prefers-color-scheme: dark) {
   :root:not(.theme-light) {
     color-scheme: dark;
@@ -11,7 +11,10 @@
     --border-color: #ff0070;
     --header-image: url("../images/cover-image-dark.png");
   }
-  :root:not(.theme-light) .header__rec { display: block; }
+
+  :root:not(.theme-light) .header__rec {
+    display: block;
+  }
 }
 
 :root.theme-dark {
@@ -25,4 +28,7 @@
   --border-color: #ff0070;
   --header-image: url("../images/cover-image-dark.png");
 }
-.theme-dark .header__rec { display: block; }
+
+.theme-dark .header__rec {
+  display: block;
+}

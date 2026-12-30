@@ -1,20 +1,20 @@
 /* =========================================================
-   Базовые переменные для размеров (цвета — в variables/dark/light)
+   Pixel layout aligned to the Figma frames: 1024 / 768 / 375
    ========================================================= */
 :root {
   --content-padding: 10px;
-  --section-gap: 40px;
+  --content-top-gap: 40px;
+  --content-bottom-gap: 40px;
+  --section-gap: 50px;
   --header-height: 668px;
   --footer-height: 668px;
   --gallery-gap: 10px;
   --cards-gap: 20px;
 }
 
-/* =========================================================
-   Страница
-   ========================================================= */
+/* Page and base typography */
 .page {
-  min-width: 375px;
+  min-width: 320px;
   max-width: 1440px;
   margin: 0 auto;
   color: var(--text-color);
@@ -24,9 +24,7 @@
   line-height: 1.3;
 }
 
-/* =========================================================
-   Шапка и футер: общие декоративные зоны
-   ========================================================= */
+/* Header, footer and corner marks */
 .header,
 .footer {
   position: relative;
@@ -35,31 +33,29 @@
 
 .decorated-zone::before,
 .decorated-zone::after {
-  content: "";
   position: absolute;
   z-index: 2;
   width: 25px;
   height: 25px;
+  content: "";
   pointer-events: none;
 }
 
 .decorated-zone::before {
-  top: 10px;
-  right: 10px;
+  top: var(--content-padding);
+  right: var(--content-padding);
   border-top: 1px solid var(--border-color);
   border-right: 1px solid var(--border-color);
 }
 
 .decorated-zone::after {
-  bottom: 10px;
-  left: 10px;
+  bottom: var(--content-padding);
+  left: var(--content-padding);
   border-bottom: 1px solid var(--border-color);
   border-left: 1px solid var(--border-color);
 }
 
-/* =========================================================
-   Шапка
-   ========================================================= */
+/* Header */
 .header {
   display: grid;
   grid-template-rows: 1fr min-content 1fr;
@@ -68,16 +64,16 @@
   min-height: var(--header-height);
   background-color: var(--page-bg);
   background-image: var(--header-image);
-  background-position: center top;
   background-repeat: no-repeat;
+  background-position: center top;
   background-size: cover;
 }
 
 .header__theme-menu {
-  position: relative;
+  position: absolute;
   z-index: 3;
-  justify-self: end;
-  align-self: start;
+  top: 75px;
+  right: 10px;
 }
 
 .header__theme-menu-list {
@@ -87,12 +83,16 @@
 }
 
 .header__theme-menu-button {
+  box-sizing: border-box;
+  width: 70px;
   min-width: 70px;
   height: 26px;
   padding: 0 13px;
   border: 1px solid transparent;
-  background: transparent;
+  border-radius: 0;
   color: var(--accent-color);
+  background: transparent;
+  font: inherit;
   font-size: 18px;
   line-height: 18px;
   text-align: center;
@@ -115,31 +115,33 @@
 }
 
 .header__rec {
-  display: none;
   position: absolute;
   z-index: 1;
   top: 10px;
-  right: 38px;
+  right: 19px;
+  display: none;
   color: var(--accent-color);
   font-size: 18px;
   line-height: 25px;
 }
 
 .header__rec::after {
-  content: "";
   display: inline-block;
   width: 9px;
   height: 9px;
-  margin-left: 8px;
+  margin-left: 10px;
   border-radius: 50%;
   background: var(--accent-color);
   box-shadow: 0 0 4px 2px var(--accent-color);
+  content: "";
+  vertical-align: middle;
 }
 
 .header__title {
   grid-row: 2;
+  margin: 0;
   color: var(--title-color);
-  font-size: clamp(5rem, 31vw, 7.25rem);
+  font-size: clamp(80px, 31vw, 116px);
   font-weight: 700;
   line-height: 0.825;
   text-shadow: 4px 4px 0 var(--title-shadow);
@@ -148,9 +150,11 @@
 .header__description {
   grid-row: 3;
   justify-self: end;
-  align-self: end;
+  align-self: center;
+  width: 100%;
   max-width: 100%;
-  margin-bottom: 20px;
+  height: 117px;
+  margin: 0;
   color: var(--accent-text);
   background: var(--accent-color);
   font-size: 18px;
@@ -158,8 +162,9 @@
   line-height: 1.3;
 }
 
+/* The manual line breaks are intentional at all three Figma widths. */
 .desktop-break {
-  display: none;
+  display: initial;
 }
 
 .title-decor {
@@ -167,21 +172,30 @@
   background: var(--accent-color);
 }
 
-/* =========================================================
-   Основной контент
-   ========================================================= */
+/* Main content */
 .content {
-  padding: 60px var(--content-padding) 0;
+  padding: var(--content-top-gap) var(--content-padding) var(--content-bottom-gap);
 }
 
 .section {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
   gap: 20px;
-  margin-bottom: var(--section-gap);
+  margin: 0 0 var(--section-gap);
 }
 
+.section:last-child {
+  margin-bottom: 0;
+}
+
+/* Heights exported from the 375 px Figma artboard. */
+.section__why { height: 949px; }
+.section__factors { height: 1119px; }
+.section__tips { height: 1736px; }
+
 .section__title {
+  align-self: start;
   color: var(--accent-color);
   font-size: 18px;
   line-height: 1.3;
@@ -189,6 +203,7 @@
 
 .cards {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--cards-gap);
   min-width: 0;
 }
@@ -198,14 +213,15 @@
 }
 
 .card__title {
-  margin-bottom: 10px;
+  margin: 0 0 10px;
   font-size: 18px;
-  line-height: 1.3;
   font-weight: 700;
+  line-height: 1.3;
 }
 
 .card p {
   font-size: 18px;
+  font-weight: 400;
   line-height: 1.3;
 }
 
@@ -214,32 +230,38 @@
 }
 
 .tips__heading {
-  margin-bottom: -10px;
+  margin: 0;
   font-size: 18px;
+  font-weight: 700;
+  line-height: 1.3;
 }
 
-/* =========================================================
-   Галерея
-   ========================================================= */
+/* Gallery */
 .gallery-section {
-  gap: 20px;
-  padding-bottom: 60px;
+  gap: 10px;
+  padding-bottom: 0;
 }
 
 .gallery-section .section__title {
+  grid-column: 1 / -1;
   display: block;
   width: 100%;
+  max-width: none;
   margin: 0;
   padding: 0;
-  background: var(--accent-color);
   color: var(--accent-text);
-  line-height: 23px;
+  background: var(--accent-color);
+  height: 24px;
+  line-height: 1.3;
 }
 
 .gallery {
+  grid-column: 1 / -1;
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: 142px 355px 237px 355px 237px;
   gap: var(--gallery-gap);
+  min-width: 0;
 }
 
 .gallery__item {
@@ -247,15 +269,14 @@
   overflow: hidden;
 }
 
+
 .gallery__item img {
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
 
-/* =========================================================
-   Футер
-   ========================================================= */
+/* Footer */
 .footer {
   display: grid;
   place-items: center;
@@ -265,45 +286,62 @@
 }
 
 .footer__title {
+  margin: 0;
   color: var(--title-color);
-  font-size: clamp(5rem, 31vw, 7.25rem);
+  font-size: clamp(80px, 31vw, 116px);
   font-weight: 700;
   line-height: 0.825;
   text-shadow: 2px 2px 0 var(--title-shadow);
 }
 
-/* =========================================================
-   Планшет: 768
-   ========================================================= */
+/* Extra-narrow phones: preserve all copy without overlapping the next section. */
+@media (max-width: 374px) {
+  .section__why,
+  .section__factors,
+  .section__tips {
+    height: auto;
+    min-height: 0;
+  }
+}
+
+/* Tablet: 768 × 1024 */
 @media (min-width: 768px) {
+  .section__why { height: 648px; }
+  .section__factors { height: 675px; }
+  .section__tips { height: 1296px; }
+
   :root {
     --content-padding: 20px;
+    --content-top-gap: 60px;
+    --content-bottom-gap: 60px;
     --section-gap: 80px;
     --header-height: 1024px;
     --footer-height: 1024px;
     --gallery-gap: 20px;
   }
 
-  .header {
+  .header,
+  .footer {
     padding: 20px;
   }
 
   .header__theme-menu {
-    margin-top: 0;
+    top: 192px;
+    right: 20px;
+  }
+
+  .header__rec {
+    top: 20px;
+    right: 29px;
   }
 
   .header__title {
+    margin-left: -20px;
     font-size: 120px;
-    line-height: 0.825;
   }
 
   .header__description {
     max-width: 364px;
-    margin-bottom: 20px;
-  }
-
-  .content {
-    padding-top: 60px;
   }
 
   .section {
@@ -314,26 +352,37 @@
     max-width: 236px;
   }
 
-  .section__why .cards {
+  .section__why .cards,
+  .section__tips .cards {
     grid-column: 2;
   }
 
   .section__factors .cards {
     grid-column: 1 / -1;
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
-  .section__tips .cards {
-    grid-column: 2;
+  .gallery-section {
+    gap: 20px;
   }
 
   .gallery-section .section__title {
-    max-width: none;
+    height: 23px;
+    line-height: 1.3;
+  }
+
+  .gallery-section .section__title,
+  .gallery {
+    grid-column: 1 / -1;
   }
 
   .gallery {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     grid-template-rows: 192px 230px 318px;
+  }
+
+  .gallery__item {
+    aspect-ratio: auto;
   }
 
   .gallery__item--sunset {
@@ -366,9 +415,7 @@
   }
 }
 
-/* =========================================================
-   Десктоп: 1024
-   ========================================================= */
+/* Desktop: 1024 × 768 */
 @media (min-width: 1024px) {
   :root {
     --header-height: 768px;
@@ -376,17 +423,15 @@
   }
 
   .header__theme-menu {
-    justify-self: center;
-    align-self: start;
+    top: 20px;
+    right: auto;
+    left: 50%;
+    transform: translateX(-50%);
   }
 
   .header__theme-menu-list {
     flex-direction: row;
     gap: 10px;
-  }
-
-  .desktop-break {
-    display: initial;
   }
 
   .header__title {
@@ -395,53 +440,32 @@
 
   .header__description {
     max-width: 491px;
+    height: 71px;
   }
 
   .section {
-    grid-template-columns: 315px 649px;
+    grid-template-columns: 315px minmax(0, 649px);
   }
 
   .section__title {
     max-width: 315px;
   }
 
-  .section__factors .cards {
-    grid-template-columns: repeat(3, 315px);
+  .gallery-section .section__title {
+    max-width: none;
   }
 
+  .section__why { height: 508px; }
+  .section__factors { height: 498px; }
+  .section__tips { height: 1015px; }
+
   .section__factors .cards {
-    grid-column: 2;
+    grid-column: 1 / -1;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
   .gallery {
-    grid-template-columns: 650px 314px;
-    grid-template-rows: 260px 595px 433px;
-    gap: 20px;
-  }
-
-  .gallery__item--sunset {
-    grid-column: 1;
-    grid-row: 1;
-  }
-
-  .gallery__item--ice {
-    grid-column: 2;
-    grid-row: 1 / 3;
-  }
-
-  .gallery__item--books {
-    grid-column: 2;
-    grid-row: 3;
-  }
-
-  .gallery__item--tape {
-    grid-column: 1;
-    grid-row: 2 / 4;
-  }
-
-  .gallery__item--street {
-    grid-column: 2;
-    grid-row: 2;
+    grid-template-rows: 260px 315px 433px;
   }
 
   .footer__title {

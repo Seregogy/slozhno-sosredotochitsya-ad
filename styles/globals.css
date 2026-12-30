@@ -1,15 +1,44 @@
 *,
 *::before,
-*::after { box-sizing: border-box; }
+*::after {
+  box-sizing: border-box;
+}
 
-html { min-width: 320px; }
+html {
+  min-width: 320px;
+}
+
 body {
   min-width: 320px;
   max-width: 1440px;
   margin: 0 auto;
 }
-h1, h2, h3, h4, p { margin: 0; }
-ul { margin: 0; padding: 0; list-style: none; }
-button, a { color: currentColor; font: inherit; }
-button { cursor: pointer; }
-img { display: block; max-width: 100%; }
+
+h1,
+h2,
+h3,
+h4,
+p {
+  margin: 0;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+button,
+a {
+  color: currentColor;
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}

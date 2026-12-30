@@ -8,7 +8,5 @@
   --title-color: #ffc2e6;
   --title-shadow: #ff8dcb;
   --border-color: #353430;
-  --section-gap: 50px;
-  --content-padding: 10px;
-  --header-height: 668px;
+  --header-image: url("../images/cover-image-light.png");
 }
