@@ -111,7 +111,10 @@
 .desktop-break { display: none; }
 .title-decor { color: var(--accent-text); background: var(--accent-color); }
 
-.content { padding: 0 var(--content-padding); }
+.content {
+  padding: 60px var(--content-padding) 0;
+}
+
 .section {
   display: grid;
   grid-template-columns: 1fr;
@@ -126,7 +129,14 @@
 .card__title--regular { font-weight: 400; }
 .tips__heading { margin-bottom: -10px; font-size: 18px; }
 
-.gallery-section { gap: 10px; }
+.gallery-section { gap: 20px; }
+.gallery-section .section__title {
+  display: block;
+  width: 100%;
+  background: var(--accent-color);
+  color: var(--accent-text);
+  padding: 0;
+}
 .gallery { display: grid; grid-template-columns: 1fr; gap: 10px; }
 .gallery__item { min-width: 0; overflow: hidden; }
 .gallery__item img { width: 100%; height: 100%; object-fit: cover; }
@@ -161,6 +171,10 @@
   .gallery__item--tape { grid-column: 1; grid-row: 2 / 4; }
   .gallery__item--street { grid-column: 2 / 4; grid-row: 3; }
   .footer__title { font-size: clamp(7.5rem, .5625rem + 14.4531vw, 9.8125rem); }
+
+   .content {
+    padding-top: 80px;
+  }
 }
 
 /* Широкий планшет и десктоп: три фактора в ряд, навигация по центру. */
@@ -171,5 +185,9 @@
   .desktop-break { display: initial; }
   .header__title { margin-left: -7px; }
   .section__factors .cards { grid-column: 2; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+  .content {
+    padding-top: 80px;
+  }
 }
 
