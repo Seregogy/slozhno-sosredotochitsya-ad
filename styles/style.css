@@ -14,6 +14,7 @@
 
 /* Page and base typography */
 .page {
+  background-attachment: fixed;
   min-width: 320px;
   max-width: 1440px;
   margin: 0 auto;
@@ -190,9 +191,17 @@
 }
 
 /* Heights exported from the 375 px Figma artboard. */
-.section__why { height: 949px; }
-.section__factors { height: 1119px; }
-.section__tips { height: 1736px; }
+.section__why {
+  height: 949px;
+}
+
+.section__factors {
+  height: 1119px;
+}
+
+.section__tips {
+  height: 1736px;
+}
 
 .section__title {
   align-self: start;
@@ -306,9 +315,17 @@
 
 /* Tablet: 768 × 1024 */
 @media (min-width: 768px) {
-  .section__why { height: 648px; }
-  .section__factors { height: 675px; }
-  .section__tips { height: 1296px; }
+  .section__why {
+    height: 648px;
+  }
+
+  .section__factors {
+    height: 675px;
+  }
+
+  .section__tips {
+    height: 1296px;
+  }
 
   :root {
     --content-padding: 20px;
@@ -455,9 +472,17 @@
     max-width: none;
   }
 
-  .section__why { height: 508px; }
-  .section__factors { height: 498px; }
-  .section__tips { height: 1015px; }
+  .section__why {
+    height: 508px;
+  }
+
+  .section__factors {
+    height: 498px;
+  }
+
+  .section__tips {
+    height: 1015px;
+  }
 
   .section__factors .cards {
     grid-column: 1 / -1;
